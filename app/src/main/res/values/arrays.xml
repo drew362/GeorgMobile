@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="names">
+        <item>Егор</item>
+        <item>Вася</item>
+        <item>Петя</item>
+        <item>Гоша</item>
+        <item>Лиза</item>
+        <item>Джонни</item>
+    </string-array>
+
+</resources>
