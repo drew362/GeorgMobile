@@ -1,1 +1,2 @@
 app/src/main/assets/all_georgs_toms.csv filter=lfs diff=lfs merge=lfs -text
+app/src/main/assets/databases/*.db filter=lfs diff=lfs merge=lfs -text

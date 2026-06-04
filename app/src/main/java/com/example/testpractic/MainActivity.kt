@@ -26,7 +26,7 @@ class MainActivity : AppCompatActivity() {
         val db = Room.databaseBuilder(
             applicationContext,
             AppDatabase::class.java, "georg-database"
-        ).fallbackToDestructiveMigration().build()
+        ).createFromAsset("databases/georg-database.db").build()
 
         val georgDao = db.georgDao()
 
