@@ -2,11 +2,14 @@ package com.example.testpractic.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.testpractic.domain.Georg
+import com.example.testpractic.data.GeorgDao
 import com.example.testpractic.data.RetrofitClient
+import com.example.testpractic.domain.Georg
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+
 
 class SearchViewModel : ViewModel() {
 
@@ -18,8 +21,14 @@ class SearchViewModel : ViewModel() {
 
         viewModelScope.launch {
             try {
-                val filteredList = RetrofitClient.apiService.searchHeroes(queryText)
 
+//                val numberInt = queryText.toIntOrNull()
+//                val filteredList = if (numberInt != null) {
+//                    georgDao.findFioByNumber(numberInt) // Строгий поиск по номеру
+//                } else {
+//                    georgDao.searchGeorgs("%$queryText%") // Мягкий поиск по имени
+//                }
+                val filteredList = RetrofitClient.apiService.searchHeroes(queryText)
                 _searchResults.value = filteredList
             } catch (e: Exception) {
                 e.printStackTrace()
