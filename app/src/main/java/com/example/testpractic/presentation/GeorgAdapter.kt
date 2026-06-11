@@ -1,10 +1,12 @@
-package com.example.testpractic
+package com.example.testpractic.presentation
 
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.example.testpractic.domain.Georg
+import com.example.testpractic.R
 
 class GeorgAdapter : RecyclerView.Adapter<GeorgAdapter.GeorgViewHolder>() {
 

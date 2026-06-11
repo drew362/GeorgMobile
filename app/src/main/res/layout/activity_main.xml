@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:scrollbars="vertical"
     android:verticalScrollbarPosition="right"
-    tools:context=".MainActivity">
+    tools:context=".presentation.MainActivity">
 
     <EditText
         android:id="@+id/editTextText"

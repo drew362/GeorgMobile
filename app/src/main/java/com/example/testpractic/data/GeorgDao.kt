@@ -1,10 +1,10 @@
-package com.example.testpractic
+package com.example.testpractic.data
 
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import kotlinx.coroutines.flow.Flow
+import com.example.testpractic.domain.Georg
 
 @Dao
 interface GeorgDao {
