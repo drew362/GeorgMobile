@@ -15,7 +15,7 @@ data class Georg(
     val id: Long = 0,
     @SerializedName("number")
     val number: Int,
-    @SerializedName("fio")
+    @SerializedName("name")
     val fio: String,
     @SerializedName("description")
     val description: String

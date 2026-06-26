@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.room.Room
 import com.example.testpractic.data.AppDatabase
+import com.example.testpractic.data.RetrofitClient
 import com.example.testpractic.databinding.ActivityMainBinding
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -16,7 +17,9 @@ import kotlinx.coroutines.launch
 class MainActivity : AppCompatActivity() {
     private lateinit var bindingClass: ActivityMainBinding
     private val georgAdapter = GeorgAdapter()
-    private val viewModel: SearchViewModel by viewModels()
+    val viewModel: SearchViewModel by viewModels {
+        SearchViewModelFactory(RetrofitClient.georgRepository)
+    }
 
 
 //    private val viewModel: SearchViewModel by viewModels {
@@ -38,30 +41,32 @@ class MainActivity : AppCompatActivity() {
 
         bindingClass = ActivityMainBinding.inflate(layoutInflater)
         setContentView(bindingClass.root)
+
+
         bindingClass.recyclerView.adapter = georgAdapter
 
 
-            bindingClass.button.setOnClickListener {
-                val queryText = bindingClass.editTextText.text.toString().trim()
-                viewModel.search(queryText)
-            }
+        bindingClass.button.setOnClickListener {
+            val queryText = bindingClass.editTextText.text.toString().trim()
+            viewModel.search(queryText)
+        }
 
-            lifecycleScope.launch {
-                viewModel.searchResults.collectLatest { filteredList ->
-                    georgAdapter.submitList(filteredList)
-                    bindingClass.tvCounter.text = "Найдено записей:${filteredList.size}"
 
-                    val currentText = bindingClass.editTextText.text.toString().trim()
-                    if (filteredList.isEmpty() && currentText.isNotEmpty()) {
-                        Toast.makeText(
-                            this@MainActivity,
-                            "Ничего не найдено",
-                            Toast.LENGTH_SHORT
-                        )
-                            .show()
-                    }
-                }
+        lifecycleScope.launch {
+            viewModel.searchResults.collectLatest { filteredList ->
+                georgAdapter.submitList(filteredList)
+                bindingClass.tvCounter.text = "Найдено записей:${filteredList.size}"
+
+//                val currentText = bindingClass.editTextText.text.toString().trim()
+//                if (filteredList.isEmpty() && currentText.isNotEmpty()) {
+//                    Toast.makeText(
+//                        this@MainActivity,
+//                        "Ничего не найдено",
+//                        Toast.LENGTH_SHORT
+//                    ).show()
+//                }
             }
         }
     }
+}
 
