@@ -1,10 +1,14 @@
 package com.example.testpractic.data
 
-import okhttp3.ResponseBody
+import com.example.testpractic.domain.Georg
+import com.example.testpractic.domain.Product
 import retrofit2.http.GET
 import retrofit2.http.Query
 
 interface GeorgApiService {
-    @GET("search")
-    suspend fun searchHeroes(@Query("query") queryText: String): ResponseBody
+    @GET("api/search")
+    suspend fun searchHeroes(@Query("query") queryText: String): List<Georg>
+
+    @GET("api/product")
+    suspend fun getProducts():List<Product>
 }
