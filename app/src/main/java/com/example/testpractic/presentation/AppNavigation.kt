@@ -144,6 +144,8 @@ fun MainAppScreenPreview() {
             )
             1 -> ShopScreenContent(
                 products = fakeProducts,
+                selectedCategory = null,
+                onCategorySelected = {},
                 modifier = Modifier.padding(innerPadding)
             )
             2 -> Box(

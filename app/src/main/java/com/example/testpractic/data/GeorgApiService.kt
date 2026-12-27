@@ -9,6 +9,9 @@ interface GeorgApiService {
     @GET("api/search")
     suspend fun searchHeroes(@Query("query") queryText: String): List<Georg>
 
-    @GET("api/product")
-    suspend fun getProducts():List<Product>
+    @GET("api/products")
+    suspend fun getProducts(): List<Product>
+
+    @GET("api/products")
+    suspend fun getProductsByFilter(@Query("category") category: String?=null):List<Product>
 }

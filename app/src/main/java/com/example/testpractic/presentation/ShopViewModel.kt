@@ -15,19 +15,27 @@ class ShopViewModel(private val apiService: GeorgApiService) : ViewModel() {
     private val _products = MutableStateFlow<List<Product>>(emptyList())
     val products: StateFlow<List<Product>> = _products
 
+    private val _selectedCategory = MutableStateFlow<String?>(null)
+    val selectedCategory: StateFlow<String?> = _selectedCategory
+
     init {
-        loadProducts()
+        loadProducts(null)
     }
 
-    private fun loadProducts() {
+    private fun loadProducts(category: String?) {
         viewModelScope.launch {
             try {
-                val response = apiService.getProducts()
+                val response = apiService.getProductsByFilter(category)
                 _products.value = response
             } catch (e: Exception) {
                 e.printStackTrace()
             }
         }
+    }
+
+    fun selectCategory(category: String?) {
+        _selectedCategory.value = category
+        loadProducts(category)
     }
 }
 
