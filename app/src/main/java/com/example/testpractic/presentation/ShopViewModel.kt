@@ -18,6 +18,10 @@ class ShopViewModel(private val apiService: GeorgApiService) : ViewModel() {
     private val _selectedCategory = MutableStateFlow<String?>(null)
     val selectedCategory: StateFlow<String?> = _selectedCategory
 
+    private val _selectedProduct = MutableStateFlow<Product?>(null)
+    val selectedProduct: StateFlow<Product?> = _selectedProduct
+
+
     init {
         loadProducts(null)
     }
@@ -37,6 +41,15 @@ class ShopViewModel(private val apiService: GeorgApiService) : ViewModel() {
         _selectedCategory.value = category
         loadProducts(category)
     }
+
+    fun openProduct(product: Product) {
+        _selectedProduct.value = product
+    }
+
+    fun closeProduct() {
+        _selectedProduct.value = null
+    }
+
 }
 
 

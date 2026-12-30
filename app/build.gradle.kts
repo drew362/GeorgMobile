@@ -101,5 +101,6 @@ dependencies {
     debugImplementation(libs.androidx.ui.tooling)
 
     implementation("io.coil-kt:coil-compose:2.6.0")
+    implementation("de.charlex.compose:html-text:0.3.1")
 
 }

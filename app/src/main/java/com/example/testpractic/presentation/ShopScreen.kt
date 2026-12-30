@@ -49,13 +49,24 @@ import com.example.testpractic.domain.Product
 fun ShopScreen(viewModel: ShopViewModel, modifier: Modifier = Modifier) {
     val products by viewModel.products.collectAsState()
     val selectedCategory by viewModel.selectedCategory.collectAsState()
+    val selectedProduct by viewModel.selectedProduct.collectAsState()
 
-    ShopScreenContent(
-        products = products,
-        selectedCategory = selectedCategory,
-        onCategorySelected = { viewModel.selectCategory(it) },
-        modifier = modifier
-    )
+    if (selectedProduct != null) {
+        ProductDetailScreen(
+            product = selectedProduct!!,
+            onBack = { viewModel.closeProduct() },
+            modifier = modifier
+        )
+
+    } else
+
+        ShopScreenContent(
+            products = products,
+            selectedCategory = selectedCategory,
+            onCategorySelected = { viewModel.selectCategory(it) },
+            modifier = modifier,
+            onProductClick = { viewModel.openProduct(it) }
+        )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -64,7 +75,8 @@ fun ShopScreenContent(
     products: List<Product>,
     selectedCategory: String?,
     onCategorySelected: (String?) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onProductClick: (Product) -> Unit
 ) {
     Scaffold(
         modifier = modifier,
@@ -143,7 +155,7 @@ fun ShopScreenContent(
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(products) { product ->
-                    ProductCard(product)
+                    ProductCard(product = product, onClick = { onProductClick(product) })
                 }
             }
         }
@@ -151,8 +163,9 @@ fun ShopScreenContent(
 }
 
 @Composable
-fun ProductCard(product: Product) {
+fun ProductCard(product: Product, onClick: () -> Unit) {
     Card(
+        onClick = onClick,
         shape = RoundedCornerShape(8.dp),
         elevation = CardDefaults.cardElevation(2.dp)
     ) {
@@ -215,7 +228,8 @@ fun ShopScreenPreview() {
         ShopScreenContent(
             products = testProducts,
             selectedCategory = null,
-            onCategorySelected = {}
+            onCategorySelected = {},
+            onProductClick = {}
         )
     }
 }

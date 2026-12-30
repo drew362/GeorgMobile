@@ -1,6 +1,7 @@
 package com.example.testpractic.presentation
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -27,7 +28,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.testpractic.domain.Georg
 import com.example.testpractic.domain.Product
 
- val AquilonColors = lightColorScheme(
+val AquilonColors = lightColorScheme(
     primary = Color(0xFF1B7A48),
     onPrimary = Color.White,
     primaryContainer = Color(0xFFD5EBE0),
@@ -53,28 +54,34 @@ fun MainAppScreen(
                 viewModel = searchViewModel,
                 modifier = Modifier.padding(innerPadding)
             )
+
             1 -> ShopScreen(
                 viewModel = shopViewModel,
                 modifier = Modifier.padding(innerPadding)
             )
+
             2 -> Box(
-                Modifier.fillMaxSize().padding(innerPadding),
+                Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
                 contentAlignment = Alignment.Center
             ) { Text("Экран 'Скупка' в разработке") }
 
             3 -> Box(
-                Modifier.fillMaxSize().padding(innerPadding),
+                Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
                 contentAlignment = Alignment.Center
             ) { Text("Экран 'Контакты' в разработке") }
         }
     }
 }
 
-
+// 2. ГЛУПЫЙ ЭКРАН — только навигация и каркас, легко показывается в превью
 @Composable
 fun MainAppScreenContent(
     modifier: Modifier = Modifier,
-    screenContent: @Composable (tab: Int, innerPadding: androidx.compose.foundation.layout.PaddingValues) -> Unit
+    screenContent: @Composable (tab: Int, innerPadding: PaddingValues) -> Unit
 ) {
     var selectedTab by remember { mutableStateOf(0) }
 
@@ -115,7 +122,6 @@ fun MainAppScreenContent(
     }
 }
 
-
 @Preview(showBackground = true, name = "Главный экран (навигация)")
 @Composable
 fun MainAppScreenPreview() {
@@ -142,19 +148,26 @@ fun MainAppScreenPreview() {
                 onSearchClicked = {},
                 modifier = Modifier.padding(innerPadding)
             )
+
             1 -> ShopScreenContent(
                 products = fakeProducts,
-                selectedCategory = null,
                 onCategorySelected = {},
+                onProductClick = {},
+                selectedCategory = null,
                 modifier = Modifier.padding(innerPadding)
             )
+
             2 -> Box(
-                Modifier.fillMaxSize().padding(innerPadding),
+                Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
                 contentAlignment = Alignment.Center
             ) { Text("Экран 'Скупка' в разработке") }
 
             3 -> Box(
-                Modifier.fillMaxSize().padding(innerPadding),
+                Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
                 contentAlignment = Alignment.Center
             ) { Text("Экран 'Контакты' в разработке") }
         }
